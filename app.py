@@ -30,13 +30,22 @@ def consultar_tiempo_hoy(ciudad):
     resp = requests.get(url, params=params, headers=headers, timeout=10)
     w_res = resp.json()
 
-    if "current_weather" not in w_res:
-        motivo = w_res.get("reason", str(w_res))
-        return f"Open-Meteo respondió con aviso: {motivo}"
+    if "current_weather" in w_res:
+        actual = w_res["current_weather"]
+        temp = actual["temperature"]
+        viento = actual["windspeed"]
+    else:
+        # 2. Respaldo automático con wttr.in si Open-Meteo limita la IP de Render
+        r_alt = requests.get(
+            f"https://wttr.in{nombre}?format=j1",
+            headers=headers,
+            timeout=10,
+        )
+        r_alt.raise_for_status()
+        actual_alt = r_alt.json()["current_condition"][0]
+        temp = float(actual_alt["temp_C"])
+        viento = actual_alt["windspeedKmph"]
 
-    actual = w_res["current_weather"]
-    temp = actual["temperature"]
-    viento = actual["windspeed"]
 
     consejo = (
         "Hace frío hoy, lleva abrigo." if temp < 12 else
