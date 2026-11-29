@@ -1,28 +1,38 @@
-# 🌤️ Weather Predictor App — Despliegue con Docker y Flask
+# Predicción Meteorológica — Despliegue con Docker y Flask
 
-Aplicación web desarrollada en **Python + Flask** que consulta datos meteorológicos en tiempo real mediante la API pública de **Open-Meteo** y genera recomendaciones contextuales según las condiciones climáticas actuales.
-
-Proyecto contenerizado aplicando buenas prácticas de seguridad y optimización de imágenes Docker, desplegado en la nube mediante **Render (Free Tier)**.
+Aplicación web en **Python + Flask** que consulta datos meteorológicos en tiempo real mediante **Open-Meteo** (con respaldo automático en **wttr.in**), contenerizada con **Docker** y desplegada en **Render (Free Tier / $0)**.
 
 ---
 
-## 🚀 Características principales
-- **Consulta meteorológica en tiempo real:** Obtiene temperatura actual, humedad relativa y velocidad del viento.
-- **Interfaz *user-friendly* ** 
-- **Contenerización optimizada:** Imagen ligera basada en `python:3.11-slim`, ejecución con servidor WSGI de producción (`Gunicorn`) y usuario sin privilegios (`non-root`).
-- **Despliegue continuo:** Integración directa con GitHub y Render sin costes ni recursos residuales activos.
+##  Enlace OnRender
+
+* **URL pública en Render:** [https://proyecto16.onrender.com](https://proyecto16.onrender.com)
+
+> **Nota sobre el estado del despliegue:** Siguiendo las indicaciones del enunciado (*apagar recursos al finalizar y verificar gasto cero*), el servicio se suspendió tras la primera comprobación para obtener la evidencia de apagado (`Suspended`). Posteriormente **se ha vuelto a activar (`Live`)** en el plan gratuito de Render ($0/mes) para que pueda ser visitado y valorado en vivo durante la corrección *(al estar en Free Tier, la primera carga puede tardar unos 30-50 segundos si la instancia estaba en reposo)*.
 
 ---
 
-## ☁️ Despliegue en Render (Free Tier)
-1. Conectar este repositorio de GitHub a un nuevo **Web Service** en [Render](https://render.com).
-2. Seleccionar **Docker** como *Runtime* y el plan **Free ($0/month)**.
-3. Render construye automáticamente el `Dockerfile` y expone la aplicación mediante HTTPS en una URL pública (`https://<tu-app>.onrender.com`).
+##  Características y buenas prácticas aplicadas
+
+* **Funcionalidad:** Consulta temperatura actual y velocidad del viento para ciudades españolas, devolviendo recomendaciones contextuales.
+* **Servidor de producción:** Ejecución mediante **Gunicorn** escuchando en `0.0.0.0:${PORT}` en lugar del servidor de desarrollo de Flask.
+* **Optimización y seguridad Docker:** Imagen base ligera `python:3.12-slim`, ejecución con usuario sin privilegios (`appuser`, *non-root*), variables `PYTHONDONTWRITEBYTECODE=1` y `PYTHONUNBUFFERED=1`, y exclusión de archivos innecesarios mediante `.dockerignore`.
 
 ---
 
-## 🔒 Buenas prácticas aplicadas
-- **Imagen base ligera (`slim`):** Reduce el tamaño del contenedor y la superficie de ataque.
-- **Usuario no-root (`appuser`):** Evita ejecutar la aplicación con permisos de administrador dentro del contenedor.
-- **Servidor WSGI (`Gunicorn`):** Sustituye el servidor de desarrollo de Flask por uno apto para producción.
-- **Gestión de caché y contexto:** Uso de `.dockerignore` y copia previa de `requirements.txt` para optimizar las capas de Docker.
+## Evidencias del despliegue y apagado
+
+### 1. Aplicación funcionando online
+Interfaz web operativa en `https://proyecto16.onrender.com` mostrando la consulta meteorológica para **Granada**:
+
+![Aplicación funcionando online](funciona.png)
+
+### 2. Servicio activo (`Live`) en Render
+Panel de Render confirmando la construcción del `Dockerfile` desde `Erika9306/proyecto16`:
+
+![Servicio Live en Render](live.png)
+
+### 3. Evidencia de suspensión y gasto cero ($0)
+Panel de Render verificando el apagado temporal solicitado en el enunciado (`Suspended by you — You are not billed for suspended services`) antes de su reactivación para revisión:
+
+![Servicio suspendido y gasto cero](apagado.png)
