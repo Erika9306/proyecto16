@@ -20,8 +20,8 @@ RUN useradd -m appuser
 USER appuser
 
 # 6. COPIAR CÓDIGO con permisos asignados al usuario seguro
-COPY --chown=appuser:appuser app.py .
-COPY --chown=appuser:appuser index.html templates/index.html
+COPY --chown=appuser:appuser app.py index.html ./
+
 
 
 # 7. DOCUMENTAR EL PUERTO que expone el contenedor
