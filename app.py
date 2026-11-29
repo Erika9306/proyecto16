@@ -24,14 +24,19 @@ def consultar_tiempo_hoy(ciudad):
     params = {
         "latitude": lat,
         "longitude": lon,
-        "current": "temperature_2m,relative_humidity_2m,wind_speed_10m"
+        "current_weather": "true",
     }
-    w_res = requests.get(url, params=params, timeout=5).json()
-    actual = w_res["current"]
+    headers = {"User-Agent": "Proyecto16"}
+    resp = requests.get(url, params=params, headers=headers, timeout=10)
+    w_res = resp.json()
 
-    temp = actual["temperature_2m"]
-    humedad = actual["relative_humidity_2m"]
-    viento = actual["wind_speed_10m"]
+    if "current_weather" not in w_res:
+        motivo = w_res.get("reason", str(w_res))
+        return f"Open-Meteo respondió con aviso: {motivo}"
+
+    actual = w_res["current_weather"]
+    temp = actual["temperature"]
+    viento = actual["windspeed"]
 
     consejo = (
         "Hace frío hoy, lleva abrigo." if temp < 12 else
@@ -39,7 +44,7 @@ def consultar_tiempo_hoy(ciudad):
         "Hace calor hoy, mantente hidratado."
     )
 
-    return f"Hoy en {nombre}: {temp}°C | Humedad: {humedad}% | Viento: {viento} km/h. {consejo}"
+    return f"Hoy en {nombre}: {temp}°C | Viento: {viento} km/h. {consejo}"
 
 @app.route('/', methods=['GET', 'POST'])
 def home():
