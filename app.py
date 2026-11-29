@@ -37,7 +37,7 @@ def consultar_tiempo_hoy(ciudad):
     else:
         # 2. Respaldo automático con wttr.in si Open-Meteo limita la IP de Render
         r_alt = requests.get(
-            f"https://wttr.in{nombre}?format=j1",
+            f"https://wttr.in/{nombre}?format=j1",
             headers=headers,
             timeout=10,
         )
